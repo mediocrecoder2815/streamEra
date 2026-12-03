@@ -203,13 +203,13 @@ class PlaybackGraphQlE2ETest {
         video.setVideoStatus(status);
         video = videoRepository.saveAndFlush(video);
 
-        // See PlaybackGraphQlIntegrationTest for why these links are inserted
-        // with SQL: the entity does not map the join table's surrogate key.
+        // Link rows are inserted with SQL for the same reason as the
+        // integration test: the join table uses a composite key.
         for (String categoryName : categoryNames) {
             Category category = categoryRepository.findByName(categoryName).orElseThrow();
             jdbcTemplate.update("""
-                    INSERT INTO video_categories (video_categories_id, video_id, category_id)
-                    VALUES (gen_random_uuid(), ?, ?)
+                    INSERT INTO video_categories (video_id, category_id)
+                    VALUES (?, ?)
                     """, video.getVideoId(), category.getCategoryId());
         }
         return video;

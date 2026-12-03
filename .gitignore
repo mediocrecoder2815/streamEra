@@ -32,3 +32,13 @@ build/
 ### VS Code ###
 .vscode/
 /src/main/resources/.env
+
+### Logs ###
+logs/
+worker/logs/
+*.log
+*.log.*.gz
+
+### Local media ###
+examples/*
+!examples/sample-720p-30s.mp4

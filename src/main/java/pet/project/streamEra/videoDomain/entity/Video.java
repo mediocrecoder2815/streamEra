@@ -6,6 +6,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.ColumnDefault;
 
+import java.time.Instant;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -42,4 +43,6 @@ public class Video {
     @ColumnDefault("PENDING")
     VideoStatus videoStatus;
 
+    @Column(name = "status_updated_at")
+    Instant statusUpdatedAt;
 }

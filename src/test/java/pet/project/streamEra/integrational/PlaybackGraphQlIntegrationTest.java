@@ -95,14 +95,9 @@ class PlaybackGraphQlIntegrationTest {
     private CategoryRepository categoryRepository;
 
     /**
-     * The ManyToMany join table has a surrogate primary key column
-     * ({@code video_categories_id}) that the entity does not map. Hibernate's
-     * join-table INSERT therefore omits it, and the database rejects the row.
-     *
-     * <p>We insert link rows with SQL for now so this playback test stays
-     * focused. This is exactly the kind of defect an integration test finds and
-     * a mocked-repository unit test cannot. The real fix is either a migration
-     * that gives the column a default, or mapping the join table as an entity.</p>
+     * Link rows are inserted with SQL so this playback test stays focused on
+     * the GraphQL read path. V9 replaced the surrogate UUID key with the
+     * composite (video_id, category_id) key.
      */
     @Autowired
     private JdbcTemplate jdbcTemplate;
@@ -312,8 +307,8 @@ class PlaybackGraphQlIntegrationTest {
 
     private void linkCategory(Video video, Category category) {
         jdbcTemplate.update("""
-                INSERT INTO video_categories (video_categories_id, video_id, category_id)
-                VALUES (gen_random_uuid(), ?, ?)
+                INSERT INTO video_categories (video_id, category_id)
+                VALUES (?, ?)
                 """, video.getVideoId(), category.getCategoryId());
     }
 }

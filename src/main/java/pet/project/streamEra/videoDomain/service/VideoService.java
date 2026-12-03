@@ -12,7 +12,6 @@ import pet.project.streamEra.configs.RabbitMqConfig;
 import pet.project.streamEra.videoDomain.dtos.UploadTicket;
 import pet.project.streamEra.videoDomain.dtos.VideoDto;
 import pet.project.streamEra.videoDomain.dtos.VideoUpdateDto;
-import pet.project.streamEra.videoDomain.entity.Category;
 import pet.project.streamEra.videoDomain.entity.Video;
 import pet.project.streamEra.videoDomain.entity.VideoEvent;
 import pet.project.streamEra.videoDomain.entity.VideoStatus;
@@ -27,9 +26,9 @@ import software.amazon.awssdk.services.s3.presigner.S3Presigner;
 import software.amazon.awssdk.services.s3.presigner.model.PutObjectPresignRequest;
 
 import java.time.Duration;
+import java.time.Instant;
 import java.util.HashSet;
 import java.util.Optional;
-import java.util.Set;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeoutException;
 
@@ -38,7 +37,6 @@ import java.util.concurrent.TimeoutException;
 @Slf4j
 public class VideoService {
     private final VideoRepository videoRepository;
-    private final CategoryRepository categoryRepository;
     private final MessageSenderService messageSenderService;
     private final AwsProperties properties;
     private final S3Client s3Client;
@@ -150,7 +148,6 @@ public class VideoService {
                                 + " to " + target);
             }
         }
-
         return videoRepository.save(videoToUpdate);
     }
 
@@ -233,6 +230,7 @@ public class VideoService {
             return false;
         }
         video.setVideoStatus(target);
+        video.setStatusUpdatedAt(Instant.now());
         log.info("Video {} transitioned {} -> {} ({})",
                 video.getVideoId(), current, target, reason);
         return true;
