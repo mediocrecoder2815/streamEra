@@ -42,3 +42,6 @@ worker/logs/
 ### Local media ###
 examples/*
 !examples/sample-720p-30s.mp4
+
+### Local notes ###
+PLAN.md

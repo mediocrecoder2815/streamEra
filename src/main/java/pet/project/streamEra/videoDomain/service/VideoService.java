@@ -16,7 +16,6 @@ import pet.project.streamEra.videoDomain.entity.Video;
 import pet.project.streamEra.videoDomain.entity.VideoEvent;
 import pet.project.streamEra.videoDomain.entity.VideoStatus;
 import pet.project.streamEra.rabbitmq.MessageSenderService;
-import pet.project.streamEra.videoDomain.repository.CategoryRepository;
 import pet.project.streamEra.videoDomain.repository.VideoRepository;
 import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.model.HeadObjectResponse;
@@ -29,8 +28,6 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.HashSet;
 import java.util.Optional;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.TimeoutException;
 
 @Service
 @AllArgsConstructor
@@ -60,7 +57,6 @@ public class VideoService {
     // checks video metadata,
     // then create key -> /raw/{videoId}/{videoName}.mp4
     // return video with 'PENDING' status
-
     public UploadTicket addVideo(VideoDto videoDto) {
         log.info("Initializing video with name: {}", videoDto.name());
         Optional<Video> video = videoRepository.findByName(videoDto.name());
@@ -202,8 +198,6 @@ public class VideoService {
                 }
             }
             throw e;
-        } catch (ExecutionException | InterruptedException | TimeoutException e) {
-            throw new RuntimeException(e);
         }
     }
 

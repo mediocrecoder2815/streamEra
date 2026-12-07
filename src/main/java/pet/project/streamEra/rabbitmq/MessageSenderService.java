@@ -18,7 +18,7 @@ public class MessageSenderService {
 
     private RabbitTemplate rabbitTemplate;
 
-    public void sendMessage(String routingKey, VideoEvent event) throws ExecutionException, InterruptedException, TimeoutException {
+    public void sendMessage(String routingKey, VideoEvent event) {
         CorrelationData correlationId = new CorrelationData(UUID.randomUUID().toString());
         rabbitTemplate.convertAndSend(RabbitMqConfig.TOPIC_EXCHANGE_NAME,
                                     routingKey,
