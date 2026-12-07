@@ -17,6 +17,12 @@ The project consists of two Spring Boot applications: the API (`src/`) and a wor
 - S3 / MinIO
 - JWT authentication
 
+## Demo
+
+[![streamEra demo](https://img.youtube.com/vi/tTKLj584QJ4/hqdefault.jpg)](https://youtu.be/tTKLj584QJ4)
+
+Short walkthrough: uploading a video, background HLS processing, and playback. The video is unlisted on YouTube.
+
 ## Getting started
 
 Prerequisites: Java 25, Docker, and `ffmpeg` on the worker's `PATH`.
